@@ -179,6 +179,18 @@ header .nav .btn:hover{color:white;background:var(--ink)}
 .case-bottom .btn{flex-shrink:0}
 @media(max-width:850px){.case-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.case-tabs button{min-height:64px}.compare-header,.compare-row{grid-template-columns:minmax(110px,.65fr) minmax(0,1.4fr) 25px minmax(0,1.4fr);gap:9px}.compare-cell{padding:16px}.compare-label h3{font-size:21px}}
 @media(max-width:650px){.compare-header{display:none}.compare-board{margin-top:27px}.compare-row{grid-template-columns:1fr;gap:8px;padding:20px 0}.compare-label{flex-direction:row;align-items:center;justify-content:flex-start}.compare-index{display:none}.compare-label h3{font-size:24px}.compare-cell{min-height:0;padding:17px}.compare-mobile{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:6px}.compare-arrow{transform:rotate(90deg);height:22px;font-size:22px}.compare-task{grid-column:1;padding:8px 4px 0}.case-panel{grid-template-columns:1fr}.case-context{padding:26px 23px}.case-reply{padding:25px 23px}.case-tabs{margin-top:26px;gap:8px}.case-tabs button{padding:13px 10px;font-size:15px;min-height:72px}.case-bottom{align-items:flex-start;flex-direction:column;gap:12px}.case-bottom .btn{width:100%;font-size:15px}}
+</style><style>
+/* Synchronized, restrained entrance; parallax and original transforms are preserved. */
+.peak .summit-type,.peak .portrait {
+  animation: peak-entrance 1.45s cubic-bezier(.22,.61,.36,1) .12s both;
+}
+@keyframes peak-entrance {
+  from { opacity:0; translate:0 12px; }
+  to { opacity:1; translate:0 0; }
+}
+@media (prefers-reduced-motion: reduce){
+  .peak .summit-type,.peak .portrait{animation:none;opacity:1;translate:none}
+}
 </style></head>
 <body id="top"><header><div class="wrap nav"><a href="#top" class="brand"><svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M3 29 18 6l8 12M14 29 32 3l16 26H3"/><path stroke="#e76525" d="m25 14 7-11 7 11"/></svg>НА ВЫСОТЕ</a>
 <nav class="links" id="nav"><a href="#test">Тест</a><a href="#method">О треке</a><a href="#route">Программа</a><a href="#mentor">Наставник</a><a href="#stories">Разборы</a></nav><a href="#join" class="btn">Участвовать</a><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button></div></header>
@@ -188,11 +200,11 @@ header .nav .btn:hover{color:white;background:var(--ink)}
 <feDisplacementMap in="SourceGraphic" in2="noise" scale="155" xChannelSelector="R" yChannelSelector="G"/>
 <feGaussianBlur stdDeviation="3"/></filter></defs>
 <g fill="white" filter="url(#mist)"><path opacity=".58" d="M-70 -150H1480V180Q1250 50 1020 87T540 75T-70 170Z"/><path opacity=".9" d="M-70 -150H1480V98Q1190 16 920 40T430 40T-70 118Z"/></g></svg>
-<svg class="summit-type" viewBox="76 111 1772 410" role="img" aria-label="На высоте" xmlns="http://www.w3.org/2000/svg">
+<svg class="summit-type" viewBox="64 111 1795 410" role="img" aria-label="На высоте" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <pattern id="crystals" width="640" height="640" patternUnits="userSpaceOnUse"><image href="frost.webp" width="640" height="640"/></pattern>
 <linearGradient id="sunlight" x2="0" y2="1"><stop stop-color="white" stop-opacity=".68"/><stop offset=".62" stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="#5296c4" stop-opacity=".26"/></linearGradient>
-<path id="lettering" fill-rule="evenodd" d="
+<g id="lettering"><path fill-rule="evenodd" d="
 M78 119H168V259H195V119H284V505H195V341H168V505H78Z
 M290 505L349 119H455L517 505H427L420 433H383L376 505ZM389 359H414L401 243Z
 M581 119H685Q776 119 776 202V225Q776 281 738 297Q781 311 781 373V401Q781 498 704 498H581ZM666 189V266H675Q691 266 691 246V210Q691 189 675 189ZM666 334V424H675Q693 424 693 401V357Q693 334 675 334Z
@@ -200,7 +212,7 @@ M793 119H877V254H902Q983 254 983 351V403Q983 499 902 499H793ZM877 324V424H883Q89
 M1274 264H1191V208Q1191 186 1179 186Q1167 186 1167 209V395Q1167 418 1179 418Q1190 418 1190 395V325H1274V396Q1274 498 1178 498Q1082 498 1082 396V217Q1082 113 1179 113Q1274 113 1274 217Z
 M1285 216Q1285 113 1383 113Q1481 113 1481 216V399Q1481 501 1383 501Q1285 501 1285 399ZM1371 208V395Q1371 417 1383 417Q1395 417 1395 395V208Q1395 186 1383 186Q1371 186 1371 208Z
 M1489 119H1665V196H1618V498H1534V196H1489Z
-M1679 119H1844V196H1766V256H1834V335H1766V405H1846V498H1679Z"/>
+M1679 119H1844V196H1766V256H1834V335H1766V405H1846V498H1679Z"/><path d="M67 119H179V125L168 138H78L67 125Z M184 119H295V125L284 138H195L184 125Z M78 486H168L179 499V505H67V499Z M195 486H284V505H184V499Z M293 486H376L385 499V505H289Z M427 486H517L526 499V505H418V499Z M570 119H599V138H581L570 125Z M581 479H599V498H570V492Z M782 119H888V125L877 138H793L782 125Z M782 499H810V480H793L782 493Z M979 119H1079V125L1069 138H989L979 125Z M989 477H1069L1079 490V496H979V490Z M1489 181H1507L1489 209H1483V181Z M1665 181H1647L1665 209H1671V181Z M1534 479H1618L1630 492V498H1522V492Z M1669 119H1700V138H1679L1669 125Z M1679 479H1700V498H1669V492Z M1834 119H1844V209H1838L1829 196H1834Z M1838 405H1846V498H1834V418Z"/></g>
 </defs>
 <use href="#lettering" y="14" fill="#5794bb"/><use href="#lettering" y="10" fill="#86b4d2"/><use href="#lettering" y="6" fill="#bddcec"/><use href="#lettering" y="2" fill="#effaff"/><use href="#lettering" y="0" fill="white"/><use href="#lettering" fill="url(#crystals)" opacity=".55"/><use href="#lettering" fill="url(#sunlight)"/></svg>
 <svg class="peak-range" viewBox="0 0 1920 1080" role="img" aria-label="Заснеженные вершины Кавказа"><defs><clipPath id="ridgeline"><path d="M0 1080H1920V497L1844 482 1816 476 1775 462 1742 449 1711 441 1694 439 1681 435 1643 423 1615 412 1574 395 1536 377 1491 355 1477 349 1451 340 1437 340 1421 345 1397 358 1378 369 1366 365 1341 356 1315 348 1301 350 1286 354 1270 362 1231 389 1191 411 1173 420 1156 429 1144 436 1132 437 1114 446 1096 450 1070 456 1038 457 1014 464 991 466 966 466 947 465 918 478 891 481 856 489 839 489 822 493 797 492 756 494 705 488 679 493 651 487 628 479 602 484 587 486 555 490 513 492 496 489 481 485 466 486 448 478 436 481 426 475 408 481 392 480 375 484 353 478 339 484 328 486 317 484 309 490 298 485 281 481 256 470 248 474 228 464 205 474 197 471 176 480 164 484 138 479 123 487 107 484 97 489 82 489 0 494Z"/></clipPath>
