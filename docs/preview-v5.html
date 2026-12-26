@@ -191,6 +191,18 @@ header .nav .btn:hover{color:white;background:var(--ink)}
 @media (prefers-reduced-motion: reduce){
   .peak .summit-type,.peak .portrait{animation:none;opacity:1;translate:none}
 }
+</style><style>
+/* Subtle scroll reveals. The first screen and its existing entrance are untouched. */
+.scroll-reveal {
+  transition: opacity .65s cubic-bezier(.22,.61,.36,1), translate .65s cubic-bezier(.22,.61,.36,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.scroll-reveal.is-awaiting-view { opacity:0; translate:0 20px; }
+.scroll-reveal:focus-within { opacity:1; translate:none; transition:none; }
+@media (max-width:680px) { .scroll-reveal.is-awaiting-view { translate:0 12px; } }
+@media (prefers-reduced-motion:reduce), print {
+ .scroll-reveal, .scroll-reveal.is-awaiting-view { opacity:1!important; translate:none!important; transition:none!important; }
+}
 </style></head>
 <body id="top"><header><div class="wrap nav"><a href="#top" class="brand"><svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M3 29 18 6l8 12M14 29 32 3l16 26H3"/><path stroke="#e76525" d="m25 14 7-11 7 11"/></svg>НА ВЫСОТЕ</a>
 <nav class="links" id="nav"><a href="#test">Тест</a><a href="#method">О треке</a><a href="#route">Программа</a><a href="#mentor">Наставник</a><a href="#stories">Разборы</a></nav><a href="#join" class="btn">Участвовать</a><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button></div></header>
@@ -394,4 +406,54 @@ addEventListener('scroll',updatePeak,{passive:true})
 addEventListener('resize',updatePeak)
 motion.addEventListener('change',updatePeak)
 updatePeak()
+
+/* Reveal each content group once, when it enters the viewport. */
+(function initScrollReveals(){
+  if(!('IntersectionObserver' in window)||motion.matches) return;
+  const selectors=[
+    '#test .wrap > div:first-child','#test .quiz',
+    '#method .wrap > .tag','#method .wrap > h2','#method .wrap > .lead',
+    '#method .compare-header','#method .compare-row','#method .compare-foot',
+    '#route .wrap > .tag','#route .wrap > h2','#route .wrap > .lead','#route .map','#route .week',
+    '#mentor .wrap > figure','#mentor .wrap > div',
+    '#stories .wrap > .tag','#stories .wrap > h2','#stories .wrap > .lead',
+    '#stories .case-tabs','#stories .case-panel','#stories .case-bottom',
+    '#join .wrap > .tag','#join .wrap > h2','#join .wrap > .lead',
+    '#join .tariff','#join .faq','footer'
+  ];
+  const pending=new Set();
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      reveal(entry.target);
+    });
+  },{root:null,rootMargin:'0px 0px -3% 0px',threshold:0});
+  function reveal(el){
+    el.classList.remove('is-awaiting-view');
+    pending.delete(el);
+    observer.unobserve(el);
+  }
+  function showAll(){
+    pending.forEach(el=>el.classList.remove('is-awaiting-view'));
+    pending.clear();
+    observer.disconnect();
+  }
+  requestAnimationFrame(()=>{
+    if(motion.matches)return;
+    document.querySelectorAll(selectors.join(',')).forEach(el=>{
+      // Avoid flashing content already in view, including when opening an anchor link.
+      if(el.getBoundingClientRect().top<=innerHeight+8)return;
+      const stagger=el.matches('.tariff') ? Math.min(Array.from(el.parentElement.children).indexOf(el),3)*65 : 0;
+      el.style.setProperty('--reveal-delay',stagger+'ms');
+      el.classList.add('scroll-reveal','is-awaiting-view');
+      pending.add(el);
+      observer.observe(el);
+    });
+  });
+  document.addEventListener('focusin',event=>{
+    const el=event.target.closest('.is-awaiting-view');
+    if(el)reveal(el);
+  });
+  motion.addEventListener('change',event=>{if(event.matches)showAll()});
+})();
 </script></body></html>
