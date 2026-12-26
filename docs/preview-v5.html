@@ -108,6 +108,23 @@ header .nav .btn:hover{color:white;background:var(--ink)}
 }
 @media(max-width:370px) and (orientation:portrait){.peak{min-height:870px}.peak .intro p{font-size:15px}}
 @media(orientation:landscape) and (max-height:580px){.peak{min-height:620px;--type:min(92vw,105svh);--start:80px}.peak .intro{width:52%;bottom:4%}.peak .intro h1{font-size:clamp(26px,3.5vw,40px)}.peak .intro p{font-size:15px}.peak .note{display:block}}
+</style><style>
+#join .tariff-lead{max-width:65ch;margin-bottom:clamp(28px,4vw,48px)}
+.tariffs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.tariff{display:flex;flex-direction:column;align-items:stretch;min-width:0;background:#1a3a55;border:1px solid #54728a;border-radius:22px;padding:clamp(20px,2.1vw,30px);position:relative;color:white}
+.tariff.featured{border:2px solid #ff9a5c;background:linear-gradient(160deg,#2c4c67,#1a3a55 70%);box-shadow:0 12px 40px #07192d66}
+.tariff-name{font-size:clamp(12px,1vw,15px);font-weight:800;letter-spacing:.085em;color:#bed3e5;display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:23px}
+.tariff.featured .tariff-name{color:#ffb58a}
+.tariff-star{font-size:16px}
+.tariff h3{font-size:clamp(24px,2vw,34px);line-height:1.12;letter-spacing:-.04em;margin:19px 0 15px;min-height:2.24em;text-wrap:pretty}
+.tariff-feature{font-size:16px;color:#c4d5e4;padding-bottom:24px}
+.tariff-price{font-size:clamp(28px,2.75vw,45px);font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;margin-top:auto;padding-top:21px;border-top:1px solid #ffffff29;margin-bottom:22px}
+.tariff .btn{width:100%;margin-top:0;font-size:clamp(13px,1.1vw,16px);padding:15px 9px;gap:10px;border:1px solid #ffffff95;background:transparent;color:white;justify-content:center;text-align:center;white-space:normal}
+.tariff .btn:hover{background:#ffffff20}
+.tariff.featured .btn{background:var(--orange);border-color:var(--orange);color:#102942}
+.tariff.featured .btn:hover{background:#ff985e}
+@media(max-width:1100px){.tariffs{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.tariff h3{font-size:29px;min-height:0}.tariff-price{font-size:40px}}
+@media(max-width:560px){.tariffs{grid-template-columns:minmax(0,1fr);gap:12px}.tariff{padding:24px}.tariff h3{font-size:26px;margin-top:12px}.tariff-feature{padding-bottom:18px}.tariff-price{padding-top:17px;font-size:36px;margin-bottom:18px}.tariff .btn{font-size:16px}}
 </style></head>
 <body id="top"><header><div class="wrap nav"><a href="#top" class="brand"><svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M3 29 18 6l8 12M14 29 32 3l16 26H3"/><path stroke="#e76525" d="m25 14 7-11 7 11"/></svg>НА ВЫСОТЕ</a>
 <nav class="links" id="nav"><a href="#test">Тест</a><a href="#method">О треке</a><a href="#route">Программа</a><a href="#mentor">Наставник</a><a href="#stories">Разборы</a></nav><a href="#join" class="btn">Участвовать</a><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button></div></header>
@@ -153,13 +170,40 @@ M1679 119H1844V196H1766V256H1834V335H1766V405H1846V498H1679Z"/>
 <section id="mentor" class="mentor"><div class="wrap split"><figure><img src="5.webp" alt="Портрет Вадима Власова"><a class="watch" href="https://www.youtube.com/watch?v=fz1fKc4_bM0" target="_blank" rel="noopener">▶ &nbsp; «Человек на своём месте» ↗</a></figure><div><div class="tag">04 / Наставник</div><h2>Вадим Власов</h2><p class="lead">Предприниматель, кандидат педагогических наук и основатель школы эффективности «Высота». Руководил строительной промышленной компанией.</p><p>Автор книги «Возьми свою высоту» и соавтор «Полюса личного холода» вместе с Евгением Черняховским.</p><p>В треке Вадим помогает разобрать конкретную ситуацию, выбрать действие и понять, что поменять после первой попытки.</p>
 <details><summary>А если у меня нет готовой цели?</summary><p>Начни с одной ситуации, которую хочешь изменить. Например, ты третий месяц собираешься запустить услугу, но каждый раз откладываешь разговор с клиентами.</p></details><details><summary>Что делать, если я снова всё брошу?</summary><p>На разборе можно выяснить, где остановилась работа. Если задача оказалась слишком большой, выбери вместе с наставником один шаг, который поместится в твой календарь.</p></details><details><summary>Как выглядит обратная связь?</summary><p>Ты описываешь, что попробовал и что получилось. Наставник помогает увидеть другие варианты и выбрать, что проверить дальше.</p></details></div></div></section>
 <section class="examples" id="stories"><div class="wrap"><div class="tag">05 / Примеры разборов</div><h2>С какой ситуации начнёшь ты?</h2><p class="lead">Выбери знакомую историю и посмотри, с какого вопроса можно начать разговор с наставником. Это учебные примеры.</p><div class="split"><div id="choices"></div><div class="story"><img src="3.webp" alt="Вадим проводит очное занятие с группой"><article aria-live="polite" id="story"></article></div></div></div></section>
-<section class="dark" id="join"><div class="wrap"><div class="split"><div><div class="tag">06 / Участие</div><h2>Одна цель.<br>Шесть недель на её проверку.</h2><p class="lead">Начни с бесплатного разбора. Обсуди с Вадимом, что сейчас происходит в твоём деле, и реши, подходит ли тебе формат.</p></div>
-<div class="price"><div class="label">Ясность / Весь трек</div><h3>29 900 ₽</h3><ul><li>Шесть недель онлайн</li><li>Разбор исходной ситуации</li><li>Практические задания для твоего бизнеса</li><li>Обратная связь наставника</li><li>План действий на следующий месяц</li></ul><button class="btn" data-open>Хочу на бесплатный разбор</button><small>Без оплаты при записи</small></div></div>
+<section class="dark" id="join"><div class="wrap">
+<div class="tag">06 / Участие</div>
+<h2>Выбери свой формат участия</h2>
+<p class="lead tariff-lead">От самостоятельной работы до личного сопровождения наставника.</p>
+<div class="tariffs" aria-label="Тарифы"><article class="tariff">
+  <div class="tariff-name">КОД ЯСНОСТИ</div>
+  <h3>Разберись самостоятельно</h3>
+  <p class="tariff-feature">40 практических занятий</p>
+  <div class="tariff-price">9 900 ₽</div>
+  <button type="button" class="btn" data-open data-tariff="КОД ЯСНОСТИ" data-price="9 900 ₽">Получить доступ</button>
+</article><article class="tariff featured">
+  <div class="tariff-name">КОМАНДА <span aria-label="Рекомендуемый тариф" class="tariff-star">⭐</span></div>
+  <h3>Действуй вместе с командой</h3>
+  <p class="tariff-feature">6 недель с тренером</p>
+  <div class="tariff-price">29 900 ₽</div>
+  <button type="button" class="btn" data-open data-tariff="КОМАНДА" data-price="29 900 ₽">Получить доступ</button>
+</article><article class="tariff">
+  <div class="tariff-name">СТРАТЕГИЯ</div>
+  <h3>Создай личную стратегию</h3>
+  <p class="tariff-feature">3 личные сессии</p>
+  <div class="tariff-price">49 000 ₽</div>
+  <button type="button" class="btn" data-open data-tariff="СТРАТЕГИЯ" data-price="49 000 ₽">Получить доступ</button>
+</article><article class="tariff">
+  <div class="tariff-name">НАСТАВНИК</div>
+  <h3>Работай с наставником</h3>
+  <p class="tariff-feature">6 личных сессий</p>
+  <div class="tariff-price">79 000 ₽</div>
+  <button type="button" class="btn" data-open data-tariff="НАСТАВНИК" data-price="79 000 ₽">Получить доступ</button>
+</article></div>
 <div class="faq split"><h3>Вопросы об участии</h3><div>
 <details><summary>Как проходит первый разбор?</summary><p>На онлайн-встрече обсудишь свою ситуацию и предыдущие попытки что-то изменить. Выберешь один шаг, который можно попробовать самостоятельно.</p></details>
 <details><summary>Нужно ли проходить тест до записи?</summary><p>Нет. Можно сразу подготовить заявку. Если тест пройден, его результат появится в поле темы и его можно будет изменить.</p></details>
 <details><summary>Как совмещать трек с работой?</summary><p>Задания привязаны к текущим делам. Например, вместо отдельного учебного проекта можно протестировать идею на встрече с клиентом. Расписание и нагрузку уточни на первом разборе.</p></details>
-<details><summary>Что останется у меня через шесть недель?</summary><p>Рабочий план на месяц с конкретными действиями, сроками и признаком, по которому можно оценить движение к цели.</p></details></div></div></div></section>
+<details><summary>Что останется у меня через шесть недель в тарифе «Команда»?</summary><p>Рабочий план на месяц с конкретными действиями, сроками и признаком, по которому можно оценить движение к цели.</p></details></div></div></div></section>
 <div class="panorama"><h2>С чего начнём?</h2><button class="btn" data-open>Подготовить заявку</button></div></main><footer><div class="wrap row"><span>«Высота» · Вадим Власов</span><a href="#top">Наверх ↑</a></div></footer>
 <dialog id="modal" aria-labelledby="modalTitle"><button class="close" aria-label="Закрыть">×</button><h3 id="modalTitle">Бесплатный разбор</h3><p>Демоверсия. Форма подготовит текст, который можно скопировать и передать организатору. Данные никуда не отправляются.</p><form><label>Имя<input required maxlength="60" pattern=".*\S.*" placeholder="Как к тебе обращаться?" id="person"></label><label>Телефон или Telegram<input id="contact" required maxlength="70" pattern=".*\S.*" placeholder="@username"></label><label>Что хочешь обсудить?<textarea id="topic" rows="3" maxlength="600"></textarea></label><button class="btn">Подготовить текст</button></form><div id="draft" hidden><textarea rows="7" readonly aria-label="Текст заявки" id="message"></textarea><div class="actions"><button id="copy" class="btn">Скопировать</button><button id="edit" class="textlink">Изменить</button></div><p id="status" role="status"></p></div></dialog>
 <script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
@@ -221,10 +265,18 @@ function draw(focus=true,was=-1){
 back.onclick=()=>{if(answers.length===5){answers=[];week(0);story(0);suggestion='';$('#match').textContent='';draw()}else draw(true,answers.pop())};draw(false)
 const modal=$('#modal'),form=$('form'),draft=$('#draft'),msg=$('#message')
 function view(show){form.hidden=show;draft.hidden=!show;$('#status').textContent=''}
-all('[data-open]').forEach(b=>b.onclick=()=>{view(false);$('#topic').value=suggestion;modal.showModal()})
+let selectedTariff='', selectedPrice=''
+all('[data-open]').forEach(b=>b.onclick=()=>{
+  selectedTariff=b.dataset.tariff||''
+  selectedPrice=b.dataset.price||''
+  $('#modalTitle').textContent=selectedTariff?'Участие: '+selectedTariff:'Бесплатный разбор'
+  $('#topic').value=suggestion
+  view(false)
+  modal.showModal()
+})
 $('.close').onclick=()=>modal.close()
 modal.onclose=()=>{form.reset();msg.value=''}
-form.onsubmit=e=>{e.preventDefault();msg.value='Здравствуйте! Хочу записаться на бесплатный разбор по программе «Ясность».\nМеня зовут '+$('#person').value.trim()+'.\nСвязаться со мной: '+$('#contact').value.trim()+($('#topic').value.trim()?'\nТема: '+$('#topic').value.trim():'');view(true);msg.focus()}
+form.onsubmit=e=>{e.preventDefault();msg.value=(selectedTariff?'Здравствуйте! Хочу получить доступ к тарифу «'+selectedTariff+'» ('+selectedPrice+').':'Здравствуйте! Хочу записаться на бесплатный разбор по программе «Ясность».')+'\nМеня зовут '+$('#person').value.trim()+'.\nСвязаться со мной: '+$('#contact').value.trim()+($('#topic').value.trim()?'\nТема: '+$('#topic').value.trim():'');view(true);msg.focus()}
 $('#edit').onclick=()=>view(false)
 $('#copy').onclick=async()=>{msg.select();try{await navigator.clipboard.writeText(msg.value);$('#status').textContent='Текст скопирован. Заявка не отправлена.'}catch{msg.focus();msg.select();$('#status').textContent='Нажми Ctrl+C или ⌘C, чтобы скопировать текст.'}}
 
