@@ -191,6 +191,9 @@ header .nav .btn:hover{color:white;background:var(--ink)}
 @media (prefers-reduced-motion: reduce){
   .peak .summit-type,.peak .portrait{animation:none;opacity:1;translate:none}
 }
+@media (prefers-reduced-motion: no-preference){
+  .scroll-reveal { animation: peak-entrance .5s cubic-bezier(.22,.61,.36,1); }
+}
 </style></head>
 <body id="top"><header><div class="wrap nav"><a href="#top" class="brand"><svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M3 29 18 6l8 12M14 29 32 3l16 26H3"/><path stroke="#e76525" d="m25 14 7-11 7 11"/></svg>НА ВЫСОТЕ</a>
 <nav class="links" id="nav"><a href="#test">Тест</a><a href="#method">О треке</a><a href="#route">Программа</a><a href="#mentor">Наставник</a><a href="#stories">Разборы</a></nav><a href="#join" class="btn">Участвовать</a><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button></div></header>
@@ -394,4 +397,27 @@ addEventListener('scroll',updatePeak,{passive:true})
 addEventListener('resize',updatePeak)
 motion.addEventListener('change',updatePeak)
 updatePeak()
+
+// Keep content visible by default and start just before it enters the viewport.
+if (!motion.matches && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting, boundingClientRect} of entries) {
+      if (!isIntersecting) continue
+      reveal.unobserve(target)
+      // Skip blocks already in view on load or after a jump to an anchor.
+      if (boundingClientRect.top < innerHeight - 80 || target.matches(':focus-within')) continue
+      target.classList.add('scroll-reveal')
+      target.addEventListener('animationend', () => target.classList.remove('scroll-reveal'), {once:true})
+    }
+  }, {rootMargin:'0px 0px 24px'})
+
+  all(`#test .split > *, #mentor .split > *, .compare-row, .map, .week,
+       .case-tabs, .case-panel, .case-bottom, .tariff, .faq > *,
+       section[id] > .wrap:not(.split) > h2, .panorama h2`).forEach(el => reveal.observe(el))
+
+  motion.addEventListener('change', () => {
+    reveal.disconnect()
+    all('.scroll-reveal').forEach(el => el.classList.remove('scroll-reveal'))
+  }, {once:true})
+}
 </script></body></html>
