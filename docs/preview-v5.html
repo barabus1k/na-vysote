@@ -125,6 +125,16 @@ header .nav .btn:hover{color:white;background:var(--ink)}
 .tariff.featured .btn:hover{background:#ff985e}
 @media(max-width:1100px){.tariffs{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.tariff h3{font-size:29px;min-height:0}.tariff-price{font-size:40px}}
 @media(max-width:560px){.tariffs{grid-template-columns:minmax(0,1fr);gap:12px}.tariff{padding:24px}.tariff h3{font-size:26px;margin-top:12px}.tariff-feature{padding-bottom:18px}.tariff-price{padding-top:17px;font-size:36px;margin-bottom:18px}.tariff .btn{font-size:16px}}
+</style><style>
+.tariff .tariff-feature{padding-bottom:18px}
+.tariff .tariff-details{display:grid;gap:14px;margin:0 0 24px}
+.tariff-details div{min-width:0}
+.tariff-details dt{font-size:11px;letter-spacing:.085em;text-transform:uppercase;font-weight:700;color:#9eb9ce;margin-bottom:5px}
+.tariff-details dd{margin:0;color:#e5eff8;line-height:1.35;font-size:15px;overflow-wrap:break-word}
+.tariff-details .tariff-value dd{font-weight:700;color:white}
+.tariff .btn{min-height:60px;line-height:1.2;padding:12px 9px;text-wrap:balance}
+@media(min-width:1101px){.tariff-details>div:first-child{min-height:80px}}
+@media(max-width:560px){.tariff .btn{min-height:52px}.tariff-details>div{min-height:0}}
 </style></head>
 <body id="top"><header><div class="wrap nav"><a href="#top" class="brand"><svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M3 29 18 6l8 12M14 29 32 3l16 26H3"/><path stroke="#e76525" d="m25 14 7-11 7 11"/></svg>НА ВЫСОТЕ</a>
 <nav class="links" id="nav"><a href="#test">Тест</a><a href="#method">О треке</a><a href="#route">Программа</a><a href="#mentor">Наставник</a><a href="#stories">Разборы</a></nav><a href="#join" class="btn">Участвовать</a><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button></div></header>
@@ -177,27 +187,27 @@ M1679 119H1844V196H1766V256H1834V335H1766V405H1846V498H1679Z"/>
 <div class="tariffs" aria-label="Тарифы"><article class="tariff">
   <div class="tariff-name">КОД ЯСНОСТИ</div>
   <h3>Разберись самостоятельно</h3>
-  <p class="tariff-feature">40 практических занятий</p>
-  <div class="tariff-price">9 900 ₽</div>
+  
+  <dl class="tariff-details"><div><dt>Что входит</dt><dd><strong>40 практических занятий</strong></dd></div><div class="tariff-value"><dt>Что получишь</dt><dd>Готовая технология управления жизнью</dd></div></dl><div class="tariff-price">9 900 ₽</div>
   <button type="button" class="btn" data-open data-tariff="КОД ЯСНОСТИ" data-price="9 900 ₽">Получить доступ</button>
 </article><article class="tariff featured">
   <div class="tariff-name">КОМАНДА <span aria-label="Рекомендуемый тариф" class="tariff-star">⭐</span></div>
   <h3>Действуй вместе с командой</h3>
-  <p class="tariff-feature">6 недель с тренером</p>
-  <div class="tariff-price">29 900 ₽</div>
-  <button type="button" class="btn" data-open data-tariff="КОМАНДА" data-price="29 900 ₽">Получить доступ</button>
+  
+  <dl class="tariff-details"><div><dt>Что входит</dt><dd><strong>6 недель с тренером</strong><br>Задания, обратная связь, встречи</dd></div><div class="tariff-value"><dt>Что получишь</dt><dd>Среда, в которой легче начать действовать</dd></div></dl><div class="tariff-price">29 900 ₽</div>
+  <button type="button" class="btn" data-open data-tariff="КОМАНДА" data-price="29 900 ₽">Присоединиться</button>
 </article><article class="tariff">
   <div class="tariff-name">СТРАТЕГИЯ</div>
   <h3>Создай личную стратегию</h3>
-  <p class="tariff-feature">3 личные сессии</p>
-  <div class="tariff-price">49 000 ₽</div>
-  <button type="button" class="btn" data-open data-tariff="СТРАТЕГИЯ" data-price="49 000 ₽">Получить доступ</button>
+  
+  <dl class="tariff-details"><div><dt>Что входит</dt><dd><strong>3 личные сессии</strong><br>Команда и индивидуальные сессии</dd></div><div class="tariff-value"><dt>Что получишь</dt><dd>Персональные решения своих задач</dd></div></dl><div class="tariff-price">49 000 ₽</div>
+  <button type="button" class="btn" data-open data-tariff="СТРАТЕГИЯ" data-price="49 000 ₽">Выбрать формат</button>
 </article><article class="tariff">
   <div class="tariff-name">НАСТАВНИК</div>
   <h3>Работай с наставником</h3>
-  <p class="tariff-feature">6 личных сессий</p>
-  <div class="tariff-price">79 000 ₽</div>
-  <button type="button" class="btn" data-open data-tariff="НАСТАВНИК" data-price="79 000 ₽">Получить доступ</button>
+  
+  <dl class="tariff-details"><div><dt>Что входит</dt><dd><strong>6 личных сессий</strong><br>Индивидуальное сопровождение</dd></div><div class="tariff-value"><dt>Что получишь</dt><dd>Максимальная концентрация на собственном результате</dd></div></dl><div class="tariff-price">79 000 ₽</div>
+  <button type="button" class="btn" data-open data-tariff="НАСТАВНИК" data-price="79 000 ₽">Записаться на интервью</button>
 </article></div>
 <div class="faq split"><h3>Вопросы об участии</h3><div>
 <details><summary>Как проходит первый разбор?</summary><p>На онлайн-встрече обсудишь свою ситуацию и предыдущие попытки что-то изменить. Выберешь один шаг, который можно попробовать самостоятельно.</p></details>
@@ -266,17 +276,23 @@ back.onclick=()=>{if(answers.length===5){answers=[];week(0);story(0);suggestion=
 const modal=$('#modal'),form=$('form'),draft=$('#draft'),msg=$('#message')
 function view(show){form.hidden=show;draft.hidden=!show;$('#status').textContent=''}
 let selectedTariff='', selectedPrice=''
+const tariffRequests={
+ 'КОД ЯСНОСТИ':'Хочу получить доступ к тарифу',
+ 'КОМАНДА':'Хочу присоединиться к тарифу',
+ 'СТРАТЕГИЯ':'Хочу обсудить выбор формата по тарифу',
+ 'НАСТАВНИК':'Хочу записаться на интервью по тарифу'
+}
 all('[data-open]').forEach(b=>b.onclick=()=>{
   selectedTariff=b.dataset.tariff||''
   selectedPrice=b.dataset.price||''
-  $('#modalTitle').textContent=selectedTariff?'Участие: '+selectedTariff:'Бесплатный разбор'
+  $('#modalTitle').textContent=selectedTariff==='НАСТАВНИК'?'Запись на интервью':selectedTariff==='СТРАТЕГИЯ'?'Выбор формата':selectedTariff?'Участие: '+selectedTariff:'Бесплатный разбор'
   $('#topic').value=suggestion
   view(false)
   modal.showModal()
 })
 $('.close').onclick=()=>modal.close()
 modal.onclose=()=>{form.reset();msg.value=''}
-form.onsubmit=e=>{e.preventDefault();msg.value=(selectedTariff?'Здравствуйте! Хочу получить доступ к тарифу «'+selectedTariff+'» ('+selectedPrice+').':'Здравствуйте! Хочу записаться на бесплатный разбор по программе «Ясность».')+'\nМеня зовут '+$('#person').value.trim()+'.\nСвязаться со мной: '+$('#contact').value.trim()+($('#topic').value.trim()?'\nТема: '+$('#topic').value.trim():'');view(true);msg.focus()}
+form.onsubmit=e=>{e.preventDefault();msg.value=(selectedTariff?'Здравствуйте! '+tariffRequests[selectedTariff]+' «'+selectedTariff+'» ('+selectedPrice+').':'Здравствуйте! Хочу записаться на бесплатный разбор по программе «Ясность».')+'\nМеня зовут '+$('#person').value.trim()+'.\nСвязаться со мной: '+$('#contact').value.trim()+($('#topic').value.trim()?'\nТема: '+$('#topic').value.trim():'');view(true);msg.focus()}
 $('#edit').onclick=()=>view(false)
 $('#copy').onclick=async()=>{msg.select();try{await navigator.clipboard.writeText(msg.value);$('#status').textContent='Текст скопирован. Заявка не отправлена.'}catch{msg.focus();msg.select();$('#status').textContent='Нажми Ctrl+C или ⌘C, чтобы скопировать текст.'}}
 
