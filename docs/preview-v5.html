@@ -135,6 +135,50 @@ header .nav .btn:hover{color:white;background:var(--ink)}
 .tariff .btn{min-height:60px;line-height:1.2;padding:12px 9px;text-wrap:balance}
 @media(min-width:1101px){.tariff-details>div:first-child{min-height:80px}}
 @media(max-width:560px){.tariff .btn{min-height:52px}.tariff-details>div{min-height:0}}
+</style><style>
+/* Сравнение состояний: обе стороны сразу видны. */
+.method h2{max-width:23ch}
+.compare-board{margin-top:42px}
+.compare-header,.compare-row{display:grid;grid-template-columns:minmax(135px,.65fr) minmax(0,1.35fr) 42px minmax(0,1.35fr);gap:14px;align-items:stretch}
+.compare-header{padding:0 12px 12px;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:800;color:#526878}
+.compare-header span:last-child{color:#235f50}
+.compare-row{border-top:1px solid #d5dad9;padding:16px 0;align-items:center}
+.compare-label{display:flex;flex-direction:column;justify-content:center;gap:8px;align-self:stretch}
+.compare-index{color:#8e9da5;font-size:12px;letter-spacing:.12em;font-weight:700}
+.compare-label h3{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.04em}
+.compare-cell{align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-height:110px;padding:22px;border-radius:16px;line-height:1.45}
+.compare-cell.before{background:#e8e9e5;color:#465363}
+.compare-cell.after{background:#e0eee9;border:1px solid #c3ded3;color:#193e37}
+.compare-cell.after p{font-weight:600}
+.compare-arrow{display:flex;align-items:center;justify-content:center;color:#c05221;font-size:26px;font-weight:700}
+.compare-mobile{display:none}
+.compare-task{grid-column:2/-1;margin:0;padding:0 0 0 4px;border:none!important;color:#70432d;font-size:14px}
+.compare-task summary{width:max-content;padding:0;font-weight:700}
+.compare-task p{font-size:14px;margin:6px 0 0;max-width:75ch;color:#465363}
+.compare-foot{font-size:13px;color:#516674;margin-top:12px}
+/* Сценарии: выбор ситуации и содержательный разбор. */
+.examples{background:#e9eff2}
+.examples h2{max-width:20ch}
+.case-tabs{margin-top:38px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.case-tabs button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:76px;padding:16px 18px;font-size:clamp(15px,1.3vw,19px);font-weight:700;line-height:1.2;border:1px solid #bacbd5;border-radius:15px;background:#f8fbfc;color:#16344a}
+.case-tabs button:after{content:"↗";color:#bb4618;font-size:20px;flex-shrink:0}
+.case-tabs button[aria-pressed=true]{background:#102942;color:white;border-color:#102942}
+.case-tabs button[aria-pressed=true]:after{color:#ff9457}
+.case-tabs button:hover:not([aria-pressed=true]){background:#fff}
+.case-panel{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);border-radius:24px;overflow:hidden;margin-top:16px;min-height:300px;background:#fff;box-shadow:0 12px 30px #1029420d}
+.case-context{background:#102942;color:white;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.case-context .label{color:#ffab78}
+.case-context h3{font-size:clamp(28px,3vw,44px);margin:16px 0 20px;line-height:1.08;max-width:18ch}
+.case-context p{color:#d5e2e9;font-size:clamp(16px,1.4vw,20px)}
+.case-reply{padding:clamp(24px,3.8vw,48px);display:grid;align-content:center;gap:24px}
+.case-question{margin:8px 0 0;font-weight:700;font-size:clamp(22px,2.3vw,34px);line-height:1.25;color:#102942;letter-spacing:-.035em}
+.case-step{border-top:1px solid #d5dfe3;padding-top:22px}
+.case-step p{font-size:clamp(16px,1.5vw,20px);line-height:1.45;margin:8px 0 0;color:#16344a}
+.case-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:20px}
+.case-bottom p{font-size:13px;color:#50687a}
+.case-bottom .btn{flex-shrink:0}
+@media(max-width:850px){.case-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.case-tabs button{min-height:64px}.compare-header,.compare-row{grid-template-columns:minmax(110px,.65fr) minmax(0,1.4fr) 25px minmax(0,1.4fr);gap:9px}.compare-cell{padding:16px}.compare-label h3{font-size:21px}}
+@media(max-width:650px){.compare-header{display:none}.compare-board{margin-top:27px}.compare-row{grid-template-columns:1fr;gap:8px;padding:20px 0}.compare-label{flex-direction:row;align-items:center;justify-content:flex-start}.compare-index{display:none}.compare-label h3{font-size:24px}.compare-cell{min-height:0;padding:17px}.compare-mobile{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:6px}.compare-arrow{transform:rotate(90deg);height:22px;font-size:22px}.compare-task{grid-column:1;padding:8px 4px 0}.case-panel{grid-template-columns:1fr}.case-context{padding:26px 23px}.case-reply{padding:25px 23px}.case-tabs{margin-top:26px;gap:8px}.case-tabs button{padding:13px 10px;font-size:15px;min-height:72px}.case-bottom{align-items:flex-start;flex-direction:column;gap:12px}.case-bottom .btn{width:100%;font-size:15px}}
 </style></head>
 <body id="top"><header><div class="wrap nav"><a href="#top" class="brand"><svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M3 29 18 6l8 12M14 29 32 3l16 26H3"/><path stroke="#e76525" d="m25 14 7-11 7 11"/></svg>НА ВЫСОТЕ</a>
 <nav class="links" id="nav"><a href="#test">Тест</a><a href="#method">О треке</a><a href="#route">Программа</a><a href="#mentor">Наставник</a><a href="#stories">Разборы</a></nav><a href="#join" class="btn">Участвовать</a><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button></div></header>
@@ -172,14 +216,50 @@ M1679 119H1844V196H1766V256H1834V335H1766V405H1846V498H1679Z"/>
 </section>
 <section class="dark" id="test"><div class="wrap split"><div><div class="tag">01 / Точка старта</div><h2>Что мешает двигаться дальше?</h2><p class="lead">Выбирай то, что чаще происходило с тобой в последние две недели. Получишь короткое упражнение и рекомендацию, какой этап программы изучить первым.</p></div>
 <div class="quiz"><div class="label" id="count"></div><div class="track"><i></i><i></i><i></i><i></i><i></i></div><h3 id="question" tabindex="-1" aria-live="polite"></h3><div id="options"></div><button id="back" class="textlink" hidden>← Назад</button></div></div></section>
-<section class="method" id="method"><div class="wrap"><div class="tag">02 / Как устроена «Ясность»</div><div class="row"><h2>От «не знаю, чего хочу» до плана на месяц</h2><div class="switch" id="compare"><button aria-pressed="false">Сейчас</button><button aria-pressed="true">После трека</button></div></div>
-<p class="lead" id="shift" aria-live="polite"></p><div class="grid" id="tiles"></div><div class="exercise"><b class="label">Попробуй сейчас</b><p id="task" aria-live="polite"></p></div></div></section>
+<section class="method" id="method"><div class="wrap">
+<div class="tag">02 / Как устроена «Ясность»</div>
+<h2>От неопределённости к ясному плану</h2>
+<p class="lead">Четыре изменения, над которыми мы работаем на треке. Сравни, как сейчас может выглядеть твоя ситуация и к чему можно стремиться.</p>
+<div class="compare-board" aria-label="Сравнение до и после">
+<div class="compare-header"><span>Что меняется</span><span>До трека</span><span aria-hidden="true"></span><span>После трека</span></div>
+<div class="compare-row">
+<div class="compare-label"><span aria-hidden="true" class="compare-index">01</span><h3>Ориентиры</h3></div>
+<div class="compare-cell before"><span class="compare-mobile">До трека</span><p>Не знаешь, куда двигаться. Привычные цели больше не вдохновляют.</p></div>
+<span class="compare-arrow" aria-hidden="true">→</span>
+<div class="compare-cell after"><span class="compare-mobile">После трека</span><p>Понимаешь, чего хочешь и почему это для тебя важно.</p></div>
+<details class="compare-task"><summary>Попробуй сейчас</summary><p>Вспомни день, который хотелось бы повторить. Чем именно ты тогда занимался?</p></details>
+</div><div class="compare-row">
+<div class="compare-label"><span aria-hidden="true" class="compare-index">02</span><h3>Энергия и время</h3></div>
+<div class="compare-cell before"><span class="compare-mobile">До трека</span><p>Всё время уходит на текучку. На важные дела сил не остаётся.</p></div>
+<span class="compare-arrow" aria-hidden="true">→</span>
+<div class="compare-cell after"><span class="compare-mobile">После трека</span><p>Видишь, что забирает ресурсы, и выделяешь время на приоритетные задачи.</p></div>
+<details class="compare-task"><summary>Попробуй сейчас</summary><p>Открой календарь за вчера. Отметь одну задачу, которую можно сократить или делегировать.</p></details>
+</div><div class="compare-row">
+<div class="compare-label"><span aria-hidden="true" class="compare-index">03</span><h3>Цели</h3></div>
+<div class="compare-cell before"><span class="compare-mobile">До трека</span><p>В голове много идей, но сложно выбрать одну и принять решение.</p></div>
+<span class="compare-arrow" aria-hidden="true">→</span>
+<div class="compare-cell after"><span class="compare-mobile">После трека</span><p>Определяешь конкретную цель и критерий, по которому оценишь прогресс.</p></div>
+<details class="compare-task"><summary>Попробуй сейчас</summary><p>Закончи фразу «Через месяц я пойму, что продвинулся, когда…».</p></details>
+</div><div class="compare-row">
+<div class="compare-label"><span aria-hidden="true" class="compare-index">04</span><h3>Действия</h3></div>
+<div class="compare-cell before"><span class="compare-mobile">До трека</span><p>Важные решения откладываются до подходящего момента.</p></div>
+<span class="compare-arrow" aria-hidden="true">→</span>
+<div class="compare-cell after"><span class="compare-mobile">После трека</span><p>Делаешь первые шаги и формируешь план дальнейших действий.</p></div>
+<details class="compare-task"><summary>Попробуй сейчас</summary><p>Выбери одно действие, которое можешь выполнить уже завтра. Запиши время, когда начнёшь.</p></details>
+</div></div><p class="compare-foot">Результаты зависят от твоих целей, участия и практики.</p></div></section>
 <section class="route" id="route"><div class="wrap"><div class="tag">03 / Программа</div><h2>Шесть недель на пути к своей цели</h2><p class="lead">Выбери точку на маршруте. На каждой неделе есть задача, которую можно проверить в своём деле, и результат, который обсудишь с наставником.</p><div class="match" id="match"></div>
 <div class="map"><div class="label">Маршрут / 42 дня</div><svg viewBox="0 0 1000 435" preserveAspectRatio="none" aria-hidden="true"><path id="trail" d="M80 365 Q100 300 237 274 T402 305 C495 320 430 185 562 194 S640 75 712 130 Q793 177 890 50" fill="none" stroke="#102942" stroke-width="6" stroke-linecap="round"/><use href="#trail" stroke-dasharray="8 12" style="stroke:#fff"/><path d="M80 365 Q100 300 237 274 T402 305 C495 320 430 185 562 194 S640 75 712 130 Q793 177 890 50" stroke="#ff914e" stroke-width="4" fill="none" stroke-dasharray="9 9"/></svg></div>
 <div class="week"><div><div class="label" id="weekNum"></div><h3 id="weekTitle" aria-live="polite"></h3></div><div id="weekText"></div><div class="controls"><button aria-label="Предыдущая неделя" id="prev">←</button><button aria-label="Следующая неделя" id="next">→</button></div></div></div></section>
 <section id="mentor" class="mentor"><div class="wrap split"><figure><img src="5.webp" alt="Портрет Вадима Власова"><a class="watch" href="https://www.youtube.com/watch?v=fz1fKc4_bM0" target="_blank" rel="noopener">▶ &nbsp; «Человек на своём месте» ↗</a></figure><div><div class="tag">04 / Наставник</div><h2>Вадим Власов</h2><p class="lead">Предприниматель, кандидат педагогических наук и основатель школы эффективности «Высота». Руководил строительной промышленной компанией.</p><p>Автор книги «Возьми свою высоту» и соавтор «Полюса личного холода» вместе с Евгением Черняховским.</p><p>В треке Вадим помогает разобрать конкретную ситуацию, выбрать действие и понять, что поменять после первой попытки.</p>
 <details><summary>А если у меня нет готовой цели?</summary><p>Начни с одной ситуации, которую хочешь изменить. Например, ты третий месяц собираешься запустить услугу, но каждый раз откладываешь разговор с клиентами.</p></details><details><summary>Что делать, если я снова всё брошу?</summary><p>На разборе можно выяснить, где остановилась работа. Если задача оказалась слишком большой, выбери вместе с наставником один шаг, который поместится в твой календарь.</p></details><details><summary>Как выглядит обратная связь?</summary><p>Ты описываешь, что попробовал и что получилось. Наставник помогает увидеть другие варианты и выбрать, что проверить дальше.</p></details></div></div></section>
-<section class="examples" id="stories"><div class="wrap"><div class="tag">05 / Примеры разборов</div><h2>С какой ситуации начнёшь ты?</h2><p class="lead">Выбери знакомую историю и посмотри, с какого вопроса можно начать разговор с наставником. Это учебные примеры.</p><div class="split"><div id="choices"></div><div class="story"><img src="3.webp" alt="Вадим проводит очное занятие с группой"><article aria-live="polite" id="story"></article></div></div></div></section>
+<section class="examples" id="stories"><div class="wrap">
+<div class="tag">05 / Примеры разборов</div>
+<h2>Давай разберёмся, что происходит</h2>
+<p class="lead">Выбери знакомую ситуацию и увидишь, как может начаться работа с наставником.</p>
+<div class="case-tabs" id="choices" aria-label="Выбери ситуацию"></div>
+<div class="case-panel" id="story" aria-live="polite"></div>
+<div class="case-bottom"><p>Учебные ситуации показывают подход к разбору.</p><button class="btn" type="button" data-open id="story-action">Обсудить свою ситуацию</button></div>
+</div></section>
 <section class="dark" id="join"><div class="wrap">
 <div class="tag">06 / Участие</div>
 <h2>Выбери свой формат участия</h2>
@@ -221,17 +301,8 @@ function menu(open){$('#nav').classList.toggle('open',open);$('#menu').setAttrib
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'))
 all('header a').forEach(a=>a.onclick=()=>menu(false))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-const methods=[
-['Понять себя','Найти момент, когда привычное дело перестало увлекать.','Вспомни рабочий день, который хотелось бы повторить. Чем именно ты тогда занимался?','<circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="3"/>'],
-['Найти силы','Увидеть, какие задачи забирают больше всего внимания.','Открой календарь за вчера. Отметь одну встречу, которую можно заменить коротким сообщением.','<path d="M27 3 8 28h14l-2 17 20-26H26Z"/>'],
-['Выбрать цель','Определить, по какому признаку ты увидишь результат.','Закончи фразу «Через месяц я пойму, что продвинулся, когда…». Запиши один наблюдаемый признак.','<path d="M10 44V5c10-7 18 7 30 0v21c-12 7-20-7-30 0"/>'],
-['Начать действовать','Проверить идею в ближайшем разговоре или встрече.','Запиши имя человека, которому можно задать один вопрос о твоей идее. Выбери время для звонка.','<path d="M5 40 40 5M10 5h30v30"/>']]
 function active(s,i){all(s).forEach((el,k)=>el.setAttribute('aria-pressed',i===k))}
 function make(s,name,fn){const b=document.createElement('button');b.textContent=name;b.onclick=fn;$(s).append(b);return b}
-methods.forEach(([name,desc,task,icon],i)=>{const b=make('#tiles','',()=>{active('#tiles button',i);$('#task').textContent=task});b.className='tile';b.innerHTML='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">'+icon+'</svg><strong>'+name+'</strong><span>'+desc+'</span>'})
-$('#tiles button').click()
-all('#compare button').forEach((b,i)=>b.onclick=()=>{active('#compare button',i);$('#shift').textContent=i?'У тебя есть одна цель, первые результаты её проверки и расписанные по неделям действия. Выбери любой этап, чтобы попробовать упражнение.':'Неделя заполнена встречами, а важная идея снова откладывается. С чего начать? Выбери карточку и попробуй одно упражнение.'})
-all('#compare button')[1].click()
 const weeks=[
 ['Точка старта','Разбери недавний рабочий день. В какой момент ты действовал по привычке, хотя хотел другого?','Одна конкретная ситуация, которую хочешь изменить.',8,84],
 ['Что останавливает','Вспомни три попытки сдвинуть дело. Найди момент, в котором каждый раз возникала пауза.','Препятствие и способ проверить, можно ли его обойти.',23.7,63],
@@ -248,8 +319,13 @@ const stories=[
 ['Нехватка сил','Всё держится на мне','Какую задачу ты забираешь обратно?','Руководитель передал подготовку отчётов команде, но каждую пятницу сам переписывает результат.','Договорись с коллегой о трёх критериях готового отчёта. Назначь одну проверку вместо ежедневных правок.',2],
 ['Отложенный старт','Важное решение всё ждёт','Что можно узнать до запуска?','Предприниматель месяцами правит описание новой услуги, но ещё не показал предложение ни одному клиенту.','Отправь черновик одному клиенту и спроси, что в нём кажется полезным, а чего не хватает.',1],
 ['Рассеянный фокус','Слишком много идей','Какая идея заслуживает ближайшего часа?','Основатель одновременно меняет сайт, собирает новый продукт и ищет партнёров. Ни один проект не дошёл до проверки.','Выбери идею, которую быстрее всего проверить. Поставь в календарь один час и запиши, что должно быть готово к концу.',4]]
-function story(i){active('#choices button',i);const [,name,q,desc,step]=stories[i];$('#story').innerHTML='<h3>'+q+'</h3><p>'+desc+'</p><div class="label">Первый шаг</div><p>'+step+'</p>'}
-stories.forEach((s,i)=>make('#choices',s[1],()=>story(i)).className='choice');story(0)
+function story(i){
+ active('#choices button',i)
+ const [title,name,q,desc,step]=stories[i]
+ $('#story').innerHTML='<div class="case-context"><div class="label">Знакомая ситуация</div><h3>'+name+'</h3><p>'+desc+'</p></div><div class="case-reply"><div><div class="label">Вопрос наставника</div><p class="case-question">'+q+'</p></div><div class="case-step"><div class="label">Первый шаг</div><p>'+step+'</p></div></div>'
+ $('#story-action').dataset.storyTopic=name
+}
+stories.forEach((s,i)=>make('#choices',s[0],()=>story(i)).className='case-choice');story(0)
 const questions=[
 ['Что чаще всего беспокоит в работе?','Старая цель уже не вдохновляет','Даже простые задачи утомляют','Не могу начать важное дело','Переключаюсь между проектами'],
 ['Появился свободный час. Что происходит?','Не понимаю, на что его потратить','Хочется только отдохнуть','Снова готовлюсь вместо первой попытки','Пытаюсь уместить в час сразу всё'],
@@ -286,7 +362,7 @@ all('[data-open]').forEach(b=>b.onclick=()=>{
   selectedTariff=b.dataset.tariff||''
   selectedPrice=b.dataset.price||''
   $('#modalTitle').textContent=selectedTariff==='НАСТАВНИК'?'Запись на интервью':selectedTariff==='СТРАТЕГИЯ'?'Выбор формата':selectedTariff?'Участие: '+selectedTariff:'Бесплатный разбор'
-  $('#topic').value=suggestion
+  $('#topic').value=b.dataset.storyTopic||suggestion
   view(false)
   modal.showModal()
 })
