@@ -408,7 +408,7 @@ motion.addEventListener('change',updatePeak)
 updatePeak()
 
 /* Reveal each content group once, when it enters the viewport. */
-(function initScrollReveals(){
+;(function initScrollReveals(){
   if(!('IntersectionObserver' in window)||motion.matches) return;
   const selectors=[
     '#test .wrap > div:first-child','#test .quiz',
