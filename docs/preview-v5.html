@@ -254,7 +254,21 @@ header .nav .btn:hover{color:white;background:var(--ink)}
 .sphere-detail{padding:23px}
 }
 @media(prefers-reduced-motion:reduce){.sphere-sector,.sphere-copy{transition:none!important}.sphere-detail{animation:none!important}}
-</style></head>
+</style><style>
+/* Upcoming portrait video testimonials */
+.video-reviews{background:linear-gradient(180deg,#f8f8f3 0%,#edf3f5 100%);border-top:1px solid #16344a12;border-bottom:1px solid #16344a12}
+.video-reviews .lead{margin-top:20px;color:#516776}
+.video-review-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,26px);margin-top:clamp(28px,4vw,48px)}
+.video-review{aspect-ratio:9/16;position:relative;overflow:hidden;isolation:isolate;border-radius:22px;border:1px solid #ffffff30;background:radial-gradient(ellipse at 75% 15%,#345975 0%,transparent 55%),linear-gradient(152deg,#25445e,#12293f 60%,#0e2235);box-shadow:0 12px 30px #10294216;display:grid;place-items:center}
+.video-review:before{content:"";position:absolute;inset:10px;border:1px solid #ffffff22;border-radius:15px;pointer-events:none}
+.video-review-mark{display:grid;justify-items:center;gap:14px;color:#dbe5ed;text-align:center;padding:12px;z-index:1}
+.video-review-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff0b}
+.video-review-icon:after{content:"";width:0;height:0;border-left:13px solid #ff985e;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.video-review-mark span{font-size:13px;letter-spacing:.015em}
+@media(max-width:720px){.video-review-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.video-review{border-radius:16px}.video-review:before{inset:7px;border-radius:11px}.video-review-icon{width:44px;height:44px}.video-review-icon:after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}.video-review-mark{gap:9px}.video-review-mark span{font-size:11px}}
+
+</style>
+</head>
 <body id="top"><header><div class="wrap nav"><a href="#top" class="brand"><svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M3 29 18 6l8 12M14 29 32 3l16 26H3"/><path stroke="#e76525" d="m25 14 7-11 7 11"/></svg>НА ВЫСОТЕ</a>
 <nav class="links" id="nav"><a href="#test">Тест</a><a href="#method">О треке</a><a href="#route">Программа</a><a href="#mentor">Наставник</a><a href="#stories">Разборы</a></nav><a href="#join" class="btn">Участвовать</a><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button></div></header>
 <main><section class="peak"><div class="scene"><svg class="clouds" aria-hidden="true" viewBox="0 0 1400 230" preserveAspectRatio="none">
@@ -316,8 +330,20 @@ M1842 121Q1841 148 1841 173Q1840 197 1840 211Q1840 222 1841 232Q1841 242 1841 24
 <div class="week"><div><div class="label" id="weekNum"></div><h3 id="weekTitle" aria-live="polite"></h3></div><div id="weekText"></div><div class="controls"><button aria-label="Предыдущая неделя" id="prev">←</button><button aria-label="Следующая неделя" id="next">→</button></div></div></div></section>
 <section id="mentor" class="mentor"><div class="wrap split"><figure><img src="5.webp" alt="Портрет Вадима Власова"><a class="watch" href="https://www.youtube.com/watch?v=fz1fKc4_bM0" target="_blank" rel="noopener">▶ &nbsp; «Человек на своём месте» ↗</a></figure><div><div class="tag">04 / Наставник</div><h2>Вадим Власов</h2><p class="lead">Предприниматель, кандидат педагогических наук и основатель школы эффективности «Высота». Руководил строительной промышленной компанией.</p><p>Автор книги «Возьми свою высоту» и соавтор «Полюса личного холода» вместе с Евгением Черняховским.</p><p>В треке Вадим помогает разобрать конкретную ситуацию, выбрать действие и понять, что поменять после первой попытки.</p>
 <details><summary>А если у меня нет готовой цели?</summary><p>Начни с одной ситуации, которую хочешь изменить. Например, ты третий месяц собираешься запустить услугу, но каждый раз откладываешь разговор с клиентами.</p></details><details><summary>Что делать, если я снова всё брошу?</summary><p>На разборе можно выяснить, где остановилась работа. Если задача оказалась слишком большой, выбери вместе с наставником один шаг, который поместится в твой календарь.</p></details><details><summary>Как выглядит обратная связь?</summary><p>Ты описываешь, что попробовал и что получилось. Наставник помогает увидеть другие варианты и выбрать, что проверить дальше.</p></details></div></div></section>
+<section class="video-reviews" id="reviews"><div class="wrap">
+<div class="tag">05 / Отзывы</div>
+<h2>Видеоотзывы участников</h2>
+<p class="lead">Этот раздел скоро пополнится видеоотзывами.</p>
+<div class="video-review-grid" aria-label="Места для четырёх видеоотзывов">
+<div class="video-review"><div class="video-review-mark"><i class="video-review-icon" aria-hidden="true"></i><span>Видео скоро</span></div></div>
+<div class="video-review"><div class="video-review-mark"><i class="video-review-icon" aria-hidden="true"></i><span>Видео скоро</span></div></div>
+<div class="video-review"><div class="video-review-mark"><i class="video-review-icon" aria-hidden="true"></i><span>Видео скоро</span></div></div>
+<div class="video-review"><div class="video-review-mark"><i class="video-review-icon" aria-hidden="true"></i><span>Видео скоро</span></div></div>
+</div>
+</div></section>
+
 <section class="examples" id="stories"><div class="wrap">
-<div class="tag">05 / Примеры разборов</div>
+<div class="tag">06 / Примеры разборов</div>
 <h2>Давай разберёмся, что происходит</h2>
 <p class="lead">Выбери знакомую ситуацию и увидишь, как может начаться работа с наставником.</p>
 <div class="case-tabs" id="choices" aria-label="Выбери ситуацию"></div>
@@ -325,7 +351,7 @@ M1842 121Q1841 148 1841 173Q1840 197 1840 211Q1840 222 1841 232Q1841 242 1841 24
 <div class="case-bottom"><p>Учебные ситуации показывают подход к разбору.</p><button class="btn" type="button" data-open id="story-action">Обсудить свою ситуацию</button></div>
 </div></section>
 <section class="dark" id="join"><div class="wrap">
-<div class="tag">06 / Участие</div>
+<div class="tag">07 / Участие</div>
 <h2>Выбери свой формат участия</h2>
 <p class="lead tariff-lead">От самостоятельной работы до личного сопровождения наставника.</p>
 <div class="tariffs" aria-label="Тарифы"><article class="tariff">
@@ -454,6 +480,7 @@ updatePeak()
     '#method .sphere-heading','#method .sphere-stage','#method .sphere-copy',
     '#route .wrap > .tag','#route .wrap > h2','#route .wrap > .lead','#route .map','#route .week',
     '#mentor .wrap > figure','#mentor .wrap > div',
+    '#reviews .wrap > .tag','#reviews .wrap > h2','#reviews .wrap > .lead','#reviews .video-review',
     '#stories .wrap > .tag','#stories .wrap > h2','#stories .wrap > .lead',
     '#stories .case-tabs','#stories .case-panel','#stories .case-bottom',
     '#join .wrap > .tag','#join .wrap > h2','#join .wrap > .lead',
@@ -481,7 +508,7 @@ updatePeak()
     document.querySelectorAll(selectors.join(',')).forEach(el=>{
       // Avoid flashing content already in view, including when opening an anchor link.
       if(el.getBoundingClientRect().top<=innerHeight+8)return;
-      const stagger=el.matches('.tariff') ? Math.min(Array.from(el.parentElement.children).indexOf(el),3)*65 : 0;
+      const stagger=el.matches('.tariff,.video-review') ? Math.min(Array.from(el.parentElement.children).indexOf(el),3)*65 : 0;
       el.style.setProperty('--reveal-delay',stagger+'ms');
       el.classList.add('scroll-reveal','is-awaiting-view');
       pending.add(el);
