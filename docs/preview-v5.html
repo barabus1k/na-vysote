@@ -719,6 +719,61 @@ body:has(dialog[open]){overflow:hidden}
   #modal form{gap:12px}
   #modal .btn{padding-inline:10px}
 }
+
+/* Floating navigation */
+body header,body header.solid{
+  background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  pointer-events:none
+}
+header .nav :is(a,button),header .nav .links{pointer-events:auto}
+body header .nav :is(.brand,.links,.btn,#menu){
+  background:linear-gradient(115deg,#ffffffb8,#e3f5ff80);
+  border:1px solid #ffffffce;border-radius:40px;
+  box-shadow:inset 0 1px 2px #fff9,0 4px 16px #10436a20;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+}
+body header .nav :is(a,button),body header .nav a.btn,body header .nav a.btn:hover{
+  color:#103253;text-shadow:none
+}
+body header.solid .nav :is(.brand,.links,.btn,#menu){background-color:#f1faffc9}
+header .nav .brand,header .nav .btn{height:46px;padding:0 18px}
+header .nav .brand{gap:7px;font-size:18px}
+header .nav .brand svg{width:34px}
+header .nav .links{padding:0 22px;min-height:46px}
+@media(hover:hover){
+  body header .nav :is(.brand,.btn,#menu):hover{background-color:#fff}
+}
+@media(min-width:851px) and (max-width:1070px){
+  header .nav .links{padding:0 12px}
+  header .nav .brand,header .nav .btn{padding:0 12px;font-size:15px;height:42px}
+}
+@media(max-width:850px){
+  header .nav{width:94%}
+  header .nav .brand,header .nav .btn{height:42px;font-size:14px;padding:0 13px}
+  header .nav .brand{gap:5px}
+  header .nav .brand svg{width:27px}
+  body header .nav #menu{color:#103253;width:42px;height:42px;margin-left:7px;line-height:1;flex:none}
+  body header .nav .links.open{inset:100% 3% auto auto;background:#f2fafff5;border-radius:22px;padding:14px 26px;max-height:calc(100dvh - 76px);overflow:auto}
+}
+@media(max-width:370px){
+  header .nav .brand,header .nav .btn{font-size:13px;padding:0 9px}
+  header .nav .brand svg{display:block;width:23px}
+  header .nav #menu{margin-left:4px}
+}
+/* Keep the moving clouds above the lettering */
+.peak{--title-top:calc(var(--start) + clamp(12px,1.6svh,20px));--line:calc(var(--title-top) + var(--type)*.147)}
+.peak .scene .summit-type{top:var(--title-top)}
+.peak .scene .cloudflow{height:calc(var(--start) + 10px);mask-image:linear-gradient(black 52%,transparent)}
+.peak .cloudflow .strip{opacity:.42;animation-duration:64s}
+.peak .cloudflow .mist{background-size:50% 125%;background-position:0 0;animation-duration:32s}
+.peak .cloudflow .mist.far{opacity:.68;background-size:50% 115%;background-position:50vw 0;animation-duration:54s;animation-direction:reverse}
+@media(max-width:850px){
+  .peak .cloudflow .mist{animation-duration:17s}
+  .peak .cloudflow .mist.far{animation-duration:29s}
+}
+@media(min-width:1000px){
+  .peak .cloudflow .mist{background-size:25% 125%}
+}
 </style></head>
 <body id="top"><header><div class="wrap nav"><a href="#top" class="brand"><svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M3 29 18 6l8 12M14 29 32 3l16 26H3"/><path stroke="#e76525" d="m25 14 7-11 7 11"/></svg>НА ВЫСОТЕ</a>
 <nav class="links" id="nav"><a href="#test">Тест</a><a href="#method">О треке</a><a href="#route">Программа</a><a href="#mentor">Наставник</a><a href="#reviews">Отзывы</a></nav><a href="#join" class="btn">Участвовать</a><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button></div></header>
