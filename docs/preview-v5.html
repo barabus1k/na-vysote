@@ -684,6 +684,41 @@ body:has(dialog[open]){overflow:hidden}
 .cloudflow .mist.far{background-size:50% 157%;background-position:55vw -12px;animation-duration:66s}
 }
 @media(prefers-reduced-motion:reduce){.cloudflow .mist{animation:none}}
+
+#modal{
+  color-scheme:light;color:#143858;width:min(520px,94vw);max-width:96vw;
+  max-height:94dvh;padding:32px;border:1px solid #fff;border-radius:26px;
+  background:linear-gradient(#ffffff25,#f3faff 165px),var(--cumulus) center -36px/140% 205px no-repeat,linear-gradient(#c0e3ff,#f3faff 190px,#f3faff);
+  box-shadow:0 20px 70px #10325338;overscroll-behavior:contain
+}
+#modal::backdrop{background:#a8d1ef66;backdrop-filter:blur(7px)}
+#modal .close{top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:#fffd;color:#143858;line-height:1;font-size:26px;font-weight:400}
+#modal .close:hover{background:#fff;box-shadow:0 2px 10px #14385825}
+#modalTitle{font-size:clamp(25px,6vw,34px);line-height:1.1;letter-spacing:-.04em;padding-right:38px}
+#modal p{margin:12px 0 20px;font-size:15px;line-height:1.45;color:#354f66}
+#modal form{display:grid;gap:16px}
+#modal [hidden]{display:none}
+#modal label{font-size:15px;font-weight:600;line-height:1.35}
+#modal :is(input,textarea){
+  display:block;margin:6px 0 0;padding:12px 15px;border:1px solid #b9d1e4;border-radius:14px;
+  background:white;color:#143858;font-size:16px;font-weight:400;line-height:1.4
+}
+#modal ::placeholder{color:#60778a;opacity:1}
+#modal :focus-visible{outline:3px solid #2876ad;outline-offset:2px}
+#modal .btn{width:100%;min-height:52px;padding:13px 18px;font-size:16px;gap:12px;background:linear-gradient(105deg,#ff762c,#ffab26);color:#102942}
+#modal .actions{margin-top:18px;gap:12px}
+#modal #copy{flex:1}
+#modal #copy:after{display:none}
+#modal #edit{color:#143858;font-size:15px;min-height:44px}
+#modal #status{margin:12px 0 0}
+#modal #status:empty{display:none}
+@media(max-width:540px),(max-height:700px){
+  #modal{padding:24px 18px 20px;border-radius:22px}
+  #modal .close{top:12px;right:10px}
+  #modal p{font-size:14px;margin:12px 0 16px}
+  #modal form{gap:12px}
+  #modal .btn{padding-inline:10px}
+}
 </style></head>
 <body id="top"><header><div class="wrap nav"><a href="#top" class="brand"><svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M3 29 18 6l8 12M14 29 32 3l16 26H3"/><path stroke="#e76525" d="m25 14 7-11 7 11"/></svg>НА ВЫСОТЕ</a>
 <nav class="links" id="nav"><a href="#test">Тест</a><a href="#method">О треке</a><a href="#route">Программа</a><a href="#mentor">Наставник</a><a href="#reviews">Отзывы</a></nav><a href="#join" class="btn">Участвовать</a><button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button></div></header>
