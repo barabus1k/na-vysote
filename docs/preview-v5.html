@@ -255,35 +255,35 @@ header .nav .btn:hover{color:white;background:var(--ink)}
 </style><style>
 /* Portrait video reviews */
 .video-reviews{background:linear-gradient(180deg,#f8f8f3 0%,#edf3f5 100%);border-top:1px solid #16344a12;border-bottom:1px solid #16344a12}
-#reviews .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(248px,26vw,332px);column-gap:7%;align-items:center}
-#reviews h2{align-self:end;margin:0}
-#reviews .review-copy{align-self:start;margin-top:clamp(22px,3vw,42px)}
-.review-copy blockquote{margin:0 0 24px;padding-left:clamp(14px,1.8vw,26px);border-left:3px solid var(--orange);max-width:31ch;font-size:clamp(21px,2.1vw,32px);line-height:1.28;letter-spacing:-.025em;text-wrap:pretty}
-.review-copy p{color:#516776;font-size:16px}
-.review-copy strong{display:block;color:var(--ink);font-size:19px}
-.video-review{grid-area:1/2/3/3;position:relative;overflow:hidden;border-radius:22px;box-shadow:0 12px 30px #10294226;background:var(--ink)}
-.video-review video{display:block;width:100%;height:auto;aspect-ratio:9/16}
-.review-play{position:absolute;inset:0;width:100%;background:linear-gradient(transparent 62%,#091e3199);color:white;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9%}
-.review-play[hidden]{display:none}
-.video-review a.review-play{background:var(--ink);align-items:center;text-align:center;padding:16px;text-decoration:underline}
-.review-play span{display:flex;align-items:center;gap:12px;background:#102942de;border:1px solid #ffffff70;backdrop-filter:blur(10px);border-radius:36px;padding:8px 18px 8px 8px;font-size:15px;font-weight:600}
-.review-play svg{background:linear-gradient(120deg,#ff681f,#ff9e00);border-radius:50%;width:40px;height:40px;fill:white}
-.review-play:hover span{background:var(--ink)}
-.review-play:focus-visible{outline:3px solid white;outline-offset:-6px;border-radius:inherit}
-@media(max-width:680px){
- #reviews .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px}
- #reviews h2{text-align:center}
- #reviews .review-copy{margin:0}
- .review-copy blockquote{margin-bottom:14px;font-size:19px}
- .review-copy p{text-align:center;font-size:14px}
- .review-copy strong{font-size:17px}
- .video-review{grid-area:auto;width:min(100%,324px,max(226px,36svh));border-radius:16px}
- .review-play{padding-bottom:18%}
- .review-play span{font-size:14px;gap:8px;padding:6px 14px 6px 6px}
+#reviews h2{text-align:center;margin:0 0 clamp(22px,3vw,40px)}
+.review-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.7vw,24px)}
+.review-play{display:block;position:relative;overflow:hidden;border-radius:20px;box-shadow:0 10px 24px #10294222;background:var(--ink);color:white}
+.review-play img{width:100%;height:auto;aspect-ratio:9/16}
+.review-play span{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:7%;background:linear-gradient(transparent 61%,#07192dbd);font-size:15px;font-weight:600;line-height:42px}
+.review-play svg{background:linear-gradient(120deg,#ff681f,#ff9e00);border-radius:50%;width:42px;height:42px;fill:white;box-shadow:0 3px 14px #10294240}
+.review-play:hover svg{background:#e55d15}
+.review-play:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.video-review figcaption{margin-top:16px;font-size:15px;line-height:1.35;color:#41596b}
+.video-review strong{display:block;color:var(--ink);font-size:18px;margin-bottom:3px}
+.video-review blockquote{margin:12px 0 0;padding-left:12px;border-left:2px solid var(--orange);font-size:16px;line-height:1.4;color:var(--ink);text-wrap:pretty}
+#review-player{position:fixed;inset:0;margin:auto;padding:0;width:min(94vw,48svh,540px);max-width:94vw;max-height:96svh;background:#07192d;color:white;border:0;border-radius:18px;overflow:hidden}
+#review-player::backdrop{background:#07192dd9}
+#review-player video{display:block;width:100%;max-height:96svh;aspect-ratio:9/16;background:#07192d}
+#review-player .review-close{position:absolute;top:10px;right:10px;z-index:1;display:grid;place-items:center;background:#07192dc9;border:1px solid #ffffff80;width:44px;height:44px;font-size:28px;line-height:1;border-radius:50%}
+#review-player .review-close:focus-visible{outline:2px solid white}
+#review-player a{display:block;padding:36px 20px;text-decoration:underline}
+#review-player [hidden]{display:none}
+@media(max-width:940px){
+ .review-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:660px;margin:auto;row-gap:30px}
 }
-@media(max-width:680px) and (max-height:720px){
- #reviews .review-copy{grid-row:3}
- .review-play{padding-bottom:10%}
+@media(max-width:580px){
+ .review-grid{gap:22px 12px}
+ .review-play{border-radius:14px}
+ .review-play span{line-height:34px;font-size:13px}
+ .review-play svg{width:34px;height:34px}
+ .video-review figcaption{font-size:13px;margin-top:10px}
+ .video-review strong{font-size:15px}
+ .video-review blockquote{font-size:14px;line-height:1.35;padding-left:8px;margin-top:9px}
 }
 
 </style>
@@ -965,39 +965,81 @@ header .nav .links a{width:max-content;font-size:18px}
 </section>
 <section class="video-reviews" id="reviews"><div class="wrap">
 <h2>Видеоотзывы участников</h2>
-<div class="review-copy">
-<blockquote>«Это тот человек, благодаря которому моя жизнь изменилась…»</blockquote>
-<p><strong>Денис Лободин</strong>Ставрополь</p>
+<div class="review-grid">
+<figure class="video-review">
+<a class="review-play" href="reviews/01.mp4" aria-label="Смотреть видеоотзыв. Денис Лободин, «Ясность», 1:59">
+<img width="720" height="1280" loading="lazy" src="reviews/01.webp" alt="">
+<span aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M16 12L29 20 16 28Z"/></svg>1:59</span>
+</a>
+<figcaption><strong>Денис Лободин</strong>«Ясность»
+<blockquote>«Это тот человек, благодаря которому моя жизнь изменилась…»</blockquote></figcaption>
+</figure>
+<figure class="video-review">
+<a class="review-play" href="reviews/02.mp4" aria-label="Смотреть видеоотзыв. Участник трека, «Ясность», 1:06">
+<img width="720" height="1280" loading="lazy" src="reviews/02.webp" alt="">
+<span aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M16 12L29 20 16 28Z"/></svg>1:06</span>
+</a>
+<figcaption><strong>Участник трека</strong>«Ясность»
+<blockquote>«Я впервые оказался среди людей, которым действительно интересно моё развитие»</blockquote></figcaption>
+</figure>
+<figure class="video-review">
+<a class="review-play" href="reviews/03.mp4" aria-label="Смотреть видеоотзыв. Борис, «Советник на высоте», 0:45">
+<img width="720" height="1280" loading="lazy" src="reviews/03.webp" alt="">
+<span aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M16 12L29 20 16 28Z"/></svg>0:45</span>
+</a>
+<figcaption><strong>Борис</strong>«Советник на высоте»
+<blockquote>«…понял, что надо делать, что делать не стоит»</blockquote></figcaption>
+</figure>
+<figure class="video-review">
+<a class="review-play" href="reviews/04.mp4" aria-label="Смотреть видеоотзыв. Евгений, «Советник на высоте», 1:01">
+<img width="720" height="1280" loading="lazy" src="reviews/04.webp" alt="">
+<span aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M16 12L29 20 16 28Z"/></svg>1:01</span>
+</a>
+<figcaption><strong>Евгений</strong>«Советник на высоте»
+<blockquote>«Я наконец-то описал структуру своего предприятия и представил коллегам»</blockquote></figcaption>
+</figure>
 </div>
-<div class="video-review">
-<video controls playsinline preload="none" width="720" height="1280" poster="reviews/01.webp" src="reviews/01.mp4" aria-label="Видеоотзыв Дениса Лободина">
-<a href="reviews/01.mp4">Открыть видеоотзыв Дениса Лободина</a>
-</video>
-<button type="button" class="review-play" hidden aria-label="Смотреть видеоотзыв Дениса Лободина, 1 минута 59 секунд">
-<span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 12L29 20 16 28Z"/></svg>Смотреть · 1:59</span>
-</button>
 </div>
-</div>
+<dialog id="review-player" aria-label="Видеоотзыв">
+<button type="button" class="review-close" aria-label="Закрыть видео">×</button>
+<video controls playsinline preload="none"></video>
+<a hidden>Открыть видео отдельным файлом</a>
+</dialog>
 <script>
-document.querySelectorAll('#reviews .video-review').forEach(card=>{
-  const video=card.querySelector('video');
-  const play=card.querySelector('.review-play');
-  video.controls=false;
-  play.hidden=false;
-  play.addEventListener('click',()=>{
-    play.hidden=true;
-    video.controls=true;
-    video.play().catch(()=>{
-      if(video.error){
-        const link=video.querySelector('a');
-        play.replaceWith(link);
-        link.className='review-play';
-        link.focus();
-      }
+;(function(){
+  const player=document.getElementById('review-player');
+  if(!player.showModal)return;
+  const video=player.querySelector('video');
+  const fallback=player.querySelector('a');
+  document.querySelectorAll('#reviews .review-play').forEach(link=>{
+    link.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      player.setAttribute('aria-label',link.getAttribute('aria-label'));
+      fallback.hidden=true;
+      fallback.href=link.href;
+      video.hidden=false;
+      video.poster=link.querySelector('img').src;
+      video.src=link.href;
+      player.showModal();
+      video.play().catch(()=>{ /* Native controls allow manual playback. */ });
     });
-    video.focus({preventScroll:true});
   });
-});
+  video.addEventListener('error',()=>{
+    if(!player.open)return;
+    video.hidden=true;
+    fallback.hidden=false;
+  });
+  player.querySelector('button').onclick=()=>player.close();
+  player.addEventListener('click',event=>{
+    if(event.target===player)player.close();
+  });
+  player.addEventListener('close',()=>{
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
+})();
 </script>
 </section>
 
