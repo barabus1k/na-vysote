@@ -253,17 +253,38 @@ header .nav .btn:hover{color:white;background:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.sphere-sector,.sphere-copy{transition:none!important}.sphere-detail{animation:none!important}}
 </style><style>
-/* Upcoming portrait video testimonials */
+/* Portrait video reviews */
 .video-reviews{background:linear-gradient(180deg,#f8f8f3 0%,#edf3f5 100%);border-top:1px solid #16344a12;border-bottom:1px solid #16344a12}
-.video-reviews .lead{margin-top:20px;color:#516776}
-.video-review-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,26px);margin-top:clamp(28px,4vw,48px)}
-.video-review{aspect-ratio:9/16;position:relative;overflow:hidden;isolation:isolate;border-radius:22px;border:1px solid #ffffff30;background:radial-gradient(ellipse at 75% 15%,#345975 0%,transparent 55%),linear-gradient(152deg,#25445e,#12293f 60%,#0e2235);box-shadow:0 12px 30px #10294216;display:grid;place-items:center}
-.video-review:before{content:"";position:absolute;inset:10px;border:1px solid #ffffff22;border-radius:15px;pointer-events:none}
-.video-review-mark{display:grid;justify-items:center;gap:14px;color:#dbe5ed;text-align:center;padding:12px;z-index:1}
-.video-review-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff0b}
-.video-review-icon:after{content:"";width:0;height:0;border-left:13px solid #ff985e;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
-.video-review-mark span{font-size:13px;letter-spacing:.015em}
-@media(max-width:720px){.video-review-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.video-review{border-radius:16px}.video-review:before{inset:7px;border-radius:11px}.video-review-icon{width:44px;height:44px}.video-review-icon:after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}.video-review-mark{gap:9px}.video-review-mark span{font-size:11px}}
+#reviews .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(248px,26vw,332px);column-gap:7%;align-items:center}
+#reviews h2{align-self:end;margin:0}
+#reviews .review-copy{align-self:start;margin-top:clamp(22px,3vw,42px)}
+.review-copy blockquote{margin:0 0 24px;padding-left:clamp(14px,1.8vw,26px);border-left:3px solid var(--orange);max-width:31ch;font-size:clamp(21px,2.1vw,32px);line-height:1.28;letter-spacing:-.025em;text-wrap:pretty}
+.review-copy p{color:#516776;font-size:16px}
+.review-copy strong{display:block;color:var(--ink);font-size:19px}
+.video-review{grid-area:1/2/3/3;position:relative;overflow:hidden;border-radius:22px;box-shadow:0 12px 30px #10294226;background:var(--ink)}
+.video-review video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.review-play{position:absolute;inset:0;width:100%;background:linear-gradient(transparent 62%,#091e3199);color:white;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9%}
+.review-play[hidden]{display:none}
+.video-review a.review-play{background:var(--ink);align-items:center;text-align:center;padding:16px;text-decoration:underline}
+.review-play span{display:flex;align-items:center;gap:12px;background:#102942de;border:1px solid #ffffff70;backdrop-filter:blur(10px);border-radius:36px;padding:8px 18px 8px 8px;font-size:15px;font-weight:600}
+.review-play svg{background:linear-gradient(120deg,#ff681f,#ff9e00);border-radius:50%;width:40px;height:40px;fill:white}
+.review-play:hover span{background:var(--ink)}
+.review-play:focus-visible{outline:3px solid white;outline-offset:-6px;border-radius:inherit}
+@media(max-width:680px){
+ #reviews .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px}
+ #reviews h2{text-align:center}
+ #reviews .review-copy{margin:0}
+ .review-copy blockquote{margin-bottom:14px;font-size:19px}
+ .review-copy p{text-align:center;font-size:14px}
+ .review-copy strong{font-size:17px}
+ .video-review{grid-area:auto;width:min(100%,324px,max(226px,36svh));border-radius:16px}
+ .review-play{padding-bottom:18%}
+ .review-play span{font-size:14px;gap:8px;padding:6px 14px 6px 6px}
+}
+@media(max-width:680px) and (max-height:720px){
+ #reviews .review-copy{grid-row:3}
+ .review-play{padding-bottom:10%}
+}
 
 </style>
 <style>body{background:#d6edff}
@@ -943,16 +964,42 @@ header .nav .links a{width:max-content;font-size:18px}
 <div class="figures"><div><b>20+</b>лет в бизнесе</div><div><b>10+</b>лет преподавания</div><div><b>700+</b>участников</div></div></div></div></div>
 </section>
 <section class="video-reviews" id="reviews"><div class="wrap">
-
 <h2>Видеоотзывы участников</h2>
-<p class="lead">Этот раздел скоро пополнится видеоотзывами.</p>
-<div class="video-review-grid" aria-label="Места для четырёх видеоотзывов">
-<div class="video-review"><div class="video-review-mark"><i class="video-review-icon" aria-hidden="true"></i><span>Видео скоро</span></div></div>
-<div class="video-review"><div class="video-review-mark"><i class="video-review-icon" aria-hidden="true"></i><span>Видео скоро</span></div></div>
-<div class="video-review"><div class="video-review-mark"><i class="video-review-icon" aria-hidden="true"></i><span>Видео скоро</span></div></div>
-<div class="video-review"><div class="video-review-mark"><i class="video-review-icon" aria-hidden="true"></i><span>Видео скоро</span></div></div>
+<div class="review-copy">
+<blockquote>«Это тот человек, благодаря которому моя жизнь изменилась…»</blockquote>
+<p><strong>Денис Лободин</strong>Ставрополь</p>
 </div>
-</div></section>
+<div class="video-review">
+<video controls playsinline preload="none" width="720" height="1280" poster="reviews/01.webp" src="reviews/01.mp4" aria-label="Видеоотзыв Дениса Лободина">
+<a href="reviews/01.mp4">Открыть видеоотзыв Дениса Лободина</a>
+</video>
+<button type="button" class="review-play" hidden aria-label="Смотреть видеоотзыв Дениса Лободина, 1 минута 59 секунд">
+<span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 12L29 20 16 28Z"/></svg>Смотреть · 1:59</span>
+</button>
+</div>
+</div>
+<script>
+document.querySelectorAll('#reviews .video-review').forEach(card=>{
+  const video=card.querySelector('video');
+  const play=card.querySelector('.review-play');
+  video.controls=false;
+  play.hidden=false;
+  play.addEventListener('click',()=>{
+    play.hidden=true;
+    video.controls=true;
+    video.play().catch(()=>{
+      if(video.error){
+        const link=video.querySelector('a');
+        play.replaceWith(link);
+        link.className='review-play';
+        link.focus();
+      }
+    });
+    video.focus({preventScroll:true});
+  });
+});
+</script>
+</section>
 
 
 <section class="dark" id="join"><div class="wrap">
